@@ -1,4 +1,4 @@
-import { FC } from 'react';
+import { FC, ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import {
@@ -36,32 +36,32 @@ const securityHotlines = hotlinesData.securityHotlines as Hotline[];
 const pinned = [
   {
     label: 'Unified 911',
-    icon: <AlertCircleIcon className='h-4 w-4' />,
+    icon: <AlertCircleIcon className='h-4 w-4' aria-hidden='true' />,
     hotline: findHotlineByText(emergencyHotlines, '911'),
   },
   {
     label: 'Police',
-    icon: <ShieldIcon className='h-4 w-4' />,
+    icon: <ShieldIcon className='h-4 w-4' aria-hidden='true' />,
     hotline: findHotlineByText(securityHotlines, 'police'),
   },
   {
     label: 'Fire',
-    icon: <FlameIcon className='h-4 w-4' />,
+    icon: <FlameIcon className='h-4 w-4' aria-hidden='true' />,
     hotline: findHotlineByText(disasterHotlines, 'fire'),
   },
   {
     label: 'Disaster',
-    icon: <TriangleAlertIcon className='h-4 w-4' />,
+    icon: <TriangleAlertIcon className='h-4 w-4' aria-hidden='true' />,
     hotline: findHotlineByText(disasterHotlines, 'cdrrmo'),
   },
   {
     label: 'Medical',
-    icon: <CrossIcon className='h-4 w-4' />,
+    icon: <CrossIcon className='h-4 w-4' aria-hidden='true' />,
     hotline: findHotlineByText(emergencyHotlines, 'soym'),
   },
 ].filter(item => item.hotline) as {
   label: string;
-  icon: JSX.Element;
+  icon: ReactNode;
   hotline: Hotline;
 }[];
 
@@ -69,62 +69,61 @@ const QuickHotlines: FC = () => {
   const { t } = useTranslation('common');
 
   return (
-    <section className='text-white'>
-      <div className='relative h-2 overflow-hidden bg-linear-to-r from-red-800 via-red-700 to-red-600'>
+    <section className='bg-linear-to-r from-red-800 via-red-700 to-red-600 text-white'>
+      <div className='relative h-1.5 overflow-hidden'>
         <span aria-hidden='true' className='transition-line' />
       </div>
-      <div className='bg-linear-to-r from-red-800 via-red-700 to-red-600 py-5'>
-        <div className='container mx-auto px-4'>
-          <div className='mb-3 flex flex-wrap items-center justify-between gap-2'>
-            <h2 className='flex items-center gap-2 text-base md:text-lg font-bold text-white'>
-              <span className='flex h-6 w-6 items-center justify-center rounded-full bg-white/15'>
-                <AlertCircleIcon className='h-3.5 w-3.5 text-white' />
-              </span>
-              {t('emergency.title')}
-            </h2>
-            <Link
-              to='/hotlines'
-              className='hotline-btn-shine inline-flex items-center rounded-full bg-red-50 px-3 py-1 text-xs font-semibold text-red-700 ring-1 ring-white/40 transition-colors hover:bg-white'
-            >
-              {t('emergency.viewAll')}
-              <ArrowRightIcon className='ml-1 h-3.5 w-3.5' />
-            </Link>
-          </div>
-
-          <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2'>
-            {pinned.map(item => (
-              <div
-                key={item.label}
-                className='flex items-center gap-2.5 rounded-lg border border-white/40 bg-red-50 p-2.5'
-              >
-                <span className='flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-white text-red-600'>
-                  {item.icon}
-                </span>
-                <div className='min-w-0'>
-                  <div className='text-[10px] font-medium text-red-900 uppercase tracking-wide'>
-                    {item.label}
-                  </div>
-                  <a
-                    href={`tel:${item.hotline.numbers[0].replace(/\D/g, '')}`}
-                    className='block truncate text-sm font-semibold text-red-900 hover:text-red-700'
-                  >
-                    {item.hotline.numbers[0]}
-                  </a>
-                  <div
-                    className='block truncate text-xs text-red-900'
-                    title={item.hotline.name}
-                  >
-                    {item.hotline.name}
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <p className='mt-3 text-xs text-white/90'>
-            {t('emergency.quickNote')}
-          </p>
+      <div className='container mx-auto px-4 py-6'>
+        <div className='mb-4 flex flex-wrap items-center justify-between gap-3'>
+          <h2 className='flex items-center gap-2 text-base font-semibold text-white md:text-lg'>
+            <span className='flex h-7 w-7 items-center justify-center rounded-full bg-white/15'>
+              <AlertCircleIcon
+                className='h-4 w-4 text-white'
+                aria-hidden='true'
+              />
+            </span>
+            {t('emergency.title')}
+          </h2>
+          <Link
+            to='/hotlines'
+            className='inline-flex items-center gap-1 rounded-full bg-white/15 px-3 py-1.5 text-xs font-medium text-white ring-1 ring-white/25 transition-colors hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60'
+          >
+            {t('emergency.viewAll')}
+            <ArrowRightIcon className='h-3.5 w-3.5' aria-hidden='true' />
+          </Link>
         </div>
+
+        <div className='grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-5'>
+          {pinned.map(item => (
+            <div
+              key={item.label}
+              className='flex items-center gap-3 rounded-lg border border-white/15 bg-white/10 p-3'
+            >
+              <span className='flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-white/15 text-white'>
+                {item.icon}
+              </span>
+              <div className='min-w-0'>
+                <p className='text-[10px] font-medium uppercase tracking-wide text-red-100'>
+                  {item.label}
+                </p>
+                <a
+                  href={`tel:${item.hotline.numbers[0].replace(/\D/g, '')}`}
+                  className='block truncate text-sm font-semibold text-white hover:text-red-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60'
+                >
+                  {item.hotline.numbers[0]}
+                </a>
+                <p
+                  className='truncate text-xs text-red-100'
+                  title={item.hotline.name}
+                >
+                  {item.hotline.name}
+                </p>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <p className='mt-4 text-xs text-red-100'>{t('emergency.quickNote')}</p>
       </div>
     </section>
   );

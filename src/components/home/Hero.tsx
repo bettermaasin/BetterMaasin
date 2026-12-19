@@ -1,66 +1,106 @@
 import { FC } from 'react';
-import { ConstructionIcon } from 'lucide-react';
+import {
+  ArrowRightIcon,
+  Building2Icon,
+  LandmarkIcon,
+  MapPinIcon,
+  WavesIcon,
+} from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import MeilisearchInstantSearch from '../search/MeilisearchInstantSearch';
 import { Link } from 'react-router-dom';
+import MeilisearchInstantSearch from '../search/MeilisearchInstantSearch';
+
+const quickLinks = [
+  {
+    labelKey: 'navbar.government',
+    fallback: 'Government',
+    to: '/government',
+    description: 'Officials, departments, and barangays',
+    icon: Building2Icon,
+  },
+  {
+    labelKey: 'navbar.tourism',
+    fallback: 'Tourism',
+    to: '/tourism',
+    description: 'Places to visit and local highlights',
+    icon: MapPinIcon,
+  },
+  {
+    labelKey: 'navbar.statistics',
+    fallback: 'Statistics',
+    to: '/statistics',
+    description: 'Local data and public projects',
+    icon: WavesIcon,
+  },
+];
 
 const Hero: FC = () => {
   const { t } = useTranslation('common');
 
   return (
-    <div className='bg-linear-to-r from-primary-600 to-primary-700 text-white py-12 md:py-24'>
-      <div className='container mx-auto px-4'>
-        <div className='grid grid-cols-1 lg:grid-cols-2 gap-8 items-center'>
-          {/* Left section with title and search */}
+    <section className='bg-linear-to-r from-primary-700 via-primary-600 to-primary-700 text-white'>
+      <div className='container mx-auto px-4 py-14 md:py-20'>
+        <div className='grid grid-cols-1 items-center gap-10 lg:grid-cols-2'>
+          {/* Left: title and search */}
           <div className='animate-fade-in'>
-            <h1 className='text-3xl md:text-4xl lg:text-5xl font-bold mb-4 leading-tight'>
+            <p className='mb-3 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-medium tracking-wide text-blue-100'>
+              <LandmarkIcon className='h-3.5 w-3.5' aria-hidden='true' />
+              {t('hero.badge', 'A community civic portal for Maasin City')}
+            </p>
+            <h1 className='mb-4 text-3xl font-bold leading-tight md:text-4xl lg:text-5xl'>
               {t('hero.title')}
             </h1>
-            <p className='text-lg text-blue-200 mb-8 max-w-lg'>
+            <p className='mb-8 max-w-xl text-base leading-relaxed text-blue-100 md:text-lg'>
               {t('hero.subtitle')}
             </p>
-            {/* Meilisearch component will be full width and include its own styling */}
-            {/* The background of Hero is dark, MeilisearchInstantSearch has a light theme by default */}
-            {/* Consider adjusting MeilisearchInstantSearch styles or Hero background for better blending */}
-            <div className='mb-8'>
+            <div className='max-w-2xl'>
               <MeilisearchInstantSearch />
-            </div>
-            <div className='mt-4'>
-              <Link
-                to='/services'
-                className='inline-flex items-center gap-2 bg-amber-400/20 text-amber-100 border border-amber-300/40 hover:bg-amber-400/30 py-2 px-4 rounded-xl text-sm transition-colors'
-              >
-                <ConstructionIcon className='h-4 w-4' aria-hidden='true' />
-                {t('comingSoon.badge')}
-              </Link>
             </div>
           </div>
 
-          {/* Right section with quick access services */}
-          <div className='bg-white/10 backdrop-blur-xs rounded-xl p-6 shadow-lg animate-slide-in'>
-            <h2 className='text-2xl font-semibold mb-4'>
-              {t('services.title')}
+          {/* Right: quick links */}
+          <div className='rounded-2xl border border-white/15 bg-white/10 p-5 shadow-sm backdrop-blur-xs md:p-6'>
+            <h2 className='text-lg font-semibold text-white'>
+              {t('hero.exploreTitle', 'Explore Maasin')}
             </h2>
-            <Link
-              to='/services'
-              className='flex items-start gap-3 bg-white/10 hover:bg-white/20 rounded-lg p-4 transition-all duration-200'
-            >
-              <div className='bg-amber-400/20 text-amber-100 p-3 rounded-full shrink-0'>
-                <ConstructionIcon className='h-6 w-6' aria-hidden='true' />
-              </div>
-              <span className='flex-1'>
-                <span className='block font-medium text-left'>
-                  {t('comingSoon.heading')}
-                </span>
-                <span className='block text-sm text-blue-100 mt-1 text-left'>
-                  {t('comingSoon.description')}
-                </span>
-              </span>
-            </Link>
+            <p className='mt-1 text-sm text-blue-100'>
+              {t(
+                'hero.exploreDescription',
+                'Find public information, services, and local data.'
+              )}
+            </p>
+            <div className='mt-5 space-y-3'>
+              {quickLinks.map(link => {
+                const Icon = link.icon;
+                return (
+                  <Link
+                    key={link.to}
+                    to={link.to}
+                    className='group flex items-center gap-4 rounded-xl border border-white/10 bg-white/5 p-4 transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60'
+                  >
+                    <span className='flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-white/10 text-white'>
+                      <Icon className='h-5 w-5' aria-hidden='true' />
+                    </span>
+                    <span className='min-w-0 flex-1'>
+                      <span className='block text-sm font-medium text-white'>
+                        {t(link.labelKey, link.fallback)}
+                      </span>
+                      <span className='block text-sm text-blue-100'>
+                        {link.description}
+                      </span>
+                    </span>
+                    <ArrowRightIcon
+                      className='h-4 w-4 shrink-0 text-blue-200 transition-transform group-hover:translate-x-0.5'
+                      aria-hidden='true'
+                    />
+                  </Link>
+                );
+              })}
+            </div>
           </div>
         </div>
       </div>
-    </div>
+    </section>
   );
 };
 

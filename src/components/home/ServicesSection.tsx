@@ -1,36 +1,37 @@
 import { FC } from 'react';
-import { ConstructionIcon } from 'lucide-react';
+import { ArrowRightIcon, ConstructionIcon } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import Button from '../ui/Button';
 
 const ServicesSection: FC = () => {
   const { t } = useTranslation('common');
 
   return (
-    <section className='py-12 bg-white'>
+    <section className='bg-white py-12 md:py-16'>
       <div className='container mx-auto px-4'>
-        <div className='max-w-2xl mx-auto rounded-xl border border-amber-200 bg-amber-50 p-6 md:p-8 text-center'>
-          <div className='inline-flex items-center justify-center w-14 h-14 rounded-full bg-amber-100 text-amber-700 mb-4'>
-            <ConstructionIcon className='h-7 w-7' aria-hidden='true' />
+        <div className='mx-auto max-w-3xl rounded-2xl border border-amber-200 bg-amber-50/70 p-6 text-center md:p-10'>
+          <div className='mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-amber-100 text-amber-700'>
+            <ConstructionIcon className='h-6 w-6' aria-hidden='true' />
           </div>
-          <p className='inline-flex items-center rounded-full bg-amber-100 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-amber-700'>
+          <p className='inline-flex items-center rounded-full bg-amber-100 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-amber-800'>
             {t('comingSoon.badge')}
           </p>
-          <h2 className='mt-3 text-2xl md:text-3xl font-bold text-gray-900'>
+          <h2 className='mt-4 text-2xl font-bold text-gray-900 md:text-3xl'>
             {t('comingSoon.heading')}
           </h2>
-          <p className='mt-3 text-sm md:text-base leading-relaxed text-gray-700'>
+          <p className='mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-gray-700 md:text-base'>
             {t('comingSoon.noteTitle')}
           </p>
-          <p className='mt-2 text-sm md:text-base leading-relaxed text-amber-800'>
+          <p className='mx-auto mt-2 max-w-2xl text-sm leading-relaxed text-gray-700 md:text-base'>
             {t('comingSoon.noteBody')}
           </p>
           <div className='mt-6'>
-            <Link to='/services'>
-              <Button className='bg-primary-600 text-white rounded-lg px-6 py-2'>
-                {t('navbar.services')}
-              </Button>
+            <Link
+              to='/services'
+              className='inline-flex items-center gap-2 rounded-lg bg-primary-600 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-primary-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2'
+            >
+              {t('navbar.services')}
+              <ArrowRightIcon className='h-4 w-4' aria-hidden='true' />
             </Link>
           </div>
         </div>
