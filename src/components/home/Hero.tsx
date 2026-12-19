@@ -38,7 +38,7 @@ const Hero: FC = () => {
   const { t } = useTranslation('common');
 
   return (
-    <section className='bg-linear-to-r from-primary-700 via-primary-600 to-primary-700 text-white'>
+    <section className='bg-linear-to-br from-primary-700 via-primary-600 to-primary-800 text-white md:bg-linear-to-r md:to-primary-700'>
       <div className='container mx-auto px-4 py-14 md:py-20'>
         <div className='grid grid-cols-1 items-center gap-10 lg:grid-cols-2'>
           {/* Left: title and search */}

@@ -6,6 +6,7 @@ import {
   ArrowRightIcon,
   CrossIcon,
   FlameIcon,
+  PhoneIcon,
   ShieldIcon,
   TriangleAlertIcon,
 } from 'lucide-react';
@@ -73,8 +74,8 @@ const QuickHotlines: FC = () => {
       <div className='relative h-1.5 overflow-hidden'>
         <span aria-hidden='true' className='transition-line' />
       </div>
-      <div className='container mx-auto px-4 py-6'>
-        <div className='mb-4 flex flex-wrap items-center justify-between gap-3'>
+      <div className='container mx-auto px-4 py-4 sm:py-6'>
+        <div className='mb-3 flex flex-wrap items-center justify-between gap-2 sm:mb-4'>
           <h2 className='flex items-center gap-2 text-base font-semibold text-white md:text-lg'>
             <span className='flex h-7 w-7 items-center justify-center rounded-full bg-white/15'>
               <AlertCircleIcon
@@ -95,35 +96,41 @@ const QuickHotlines: FC = () => {
 
         <div className='grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-5'>
           {pinned.map(item => (
-            <div
+            <a
               key={item.label}
-              className='flex items-center gap-3 rounded-lg border border-white/15 bg-white/10 p-3'
+              href={`tel:${item.hotline.numbers[0].replace(/\D/g, '')}`}
+              aria-label={`Call ${item.label}: ${item.hotline.numbers[0]}`}
+              className='flex min-h-11 items-center gap-3 rounded-lg border border-white/15 bg-white/10 px-3 py-2.5 transition-colors hover:bg-white/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 lg:gap-2 lg:px-2.5 xl:gap-3 xl:px-3'
             >
-              <span className='flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-white/15 text-white'>
+              <span className='flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-white/15 text-white lg:h-8 lg:w-8 xl:h-9 xl:w-9'>
                 {item.icon}
               </span>
-              <div className='min-w-0'>
-                <p className='text-[10px] font-medium uppercase tracking-wide text-red-100'>
+              <div className='min-w-0 flex-1'>
+                <p className='text-[11px] font-medium uppercase tracking-wide text-red-100'>
                   {item.label}
                 </p>
-                <a
-                  href={`tel:${item.hotline.numbers[0].replace(/\D/g, '')}`}
-                  className='block truncate text-sm font-semibold text-white hover:text-red-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60'
-                >
+                <p className='whitespace-nowrap text-sm font-semibold leading-tight text-white lg:text-[13px] xl:text-sm'>
                   {item.hotline.numbers[0]}
-                </a>
+                </p>
                 <p
-                  className='truncate text-xs text-red-100'
+                  className='truncate text-[11px] leading-snug text-red-100/85'
                   title={item.hotline.name}
                 >
                   {item.hotline.name}
                 </p>
               </div>
-            </div>
+              <span className='inline-flex shrink-0 items-center gap-1 self-center whitespace-nowrap rounded-full bg-white px-2.5 py-1.5 text-[11px] font-semibold text-red-700 shadow-sm lg:px-2 xl:px-2.5'>
+                <PhoneIcon className='h-3.5 w-3.5' aria-hidden='true' />
+                <span className='lg:hidden'>Tap to call</span>
+                <span className='hidden lg:inline'>Call</span>
+              </span>
+            </a>
           ))}
         </div>
 
-        <p className='mt-4 text-xs text-red-100'>{t('emergency.quickNote')}</p>
+        <p className='mt-3 text-xs text-red-100 sm:mt-4'>
+          {t('emergency.quickNote')}
+        </p>
       </div>
     </section>
   );
