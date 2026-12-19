@@ -152,22 +152,48 @@ const Tourism: FC = () => {
                     className='group flex flex-col'
                   >
                     <div
-                      className={`relative h-36 w-full overflow-hidden ${meta.gradient}`}
+                      className={`relative h-40 w-full overflow-hidden ${meta.gradient}`}
                     >
-                      {Icon && (
-                        <div className='absolute inset-0 flex items-center justify-center'>
-                          <div
-                            className={`flex h-14 w-14 items-center justify-center rounded-full ${meta.iconBg}`}
-                          >
-                            <Icon className='h-7 w-7 text-white/80' />
+                      {attraction.image ? (
+                        <>
+                          <img
+                            src={attraction.image.src}
+                            alt={attraction.image.alt}
+                            loading='lazy'
+                            className='h-full w-full object-cover transition-transform duration-300 group-hover:scale-105'
+                          />
+                          <div className='pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-linear-to-t from-black/55 to-transparent' />
+                        </>
+                      ) : (
+                        Icon && (
+                          <div className='absolute inset-0 flex items-center justify-center'>
+                            <div
+                              className={`flex h-14 w-14 items-center justify-center rounded-full ${meta.iconBg}`}
+                            >
+                              <Icon className='h-7 w-7 text-white/80' />
+                            </div>
                           </div>
-                        </div>
+                        )
                       )}
                       <span
-                        className={`absolute bottom-2.5 left-2.5 rounded-full px-2.5 py-0.5 text-xs font-medium backdrop-blur-xs ${meta.labelBg} ${meta.labelText}`}
+                        className={`absolute left-2.5 top-2.5 rounded-full px-2.5 py-0.5 text-[11px] font-medium backdrop-blur-xs ${meta.labelBg} ${meta.labelText}`}
                       >
                         {t(`categories.${attraction.category}`)}
                       </span>
+                      {attraction.image && (
+                        <a
+                          href={attraction.image.sourceUrl}
+                          target='_blank'
+                          rel='noreferrer'
+                          title={`${t('sources.photoCredit')} ${attraction.image.credit}`}
+                          className='absolute bottom-2 right-2 inline-flex max-w-[72%] items-center gap-1 rounded-full bg-black/45 px-2 py-0.5 text-[10px] font-medium text-white/95 backdrop-blur-xs transition-colors hover:bg-black/65'
+                        >
+                          <span className='truncate'>
+                            {t('sources.photoCredit')} {attraction.image.credit}
+                          </span>
+                          <ExternalLinkIcon className='h-2.5 w-2.5 shrink-0' />
+                        </a>
+                      )}
                     </div>
 
                     <CardContent className='flex flex-1 flex-col p-4'>
@@ -304,6 +330,7 @@ const Tourism: FC = () => {
                       {t('dataSource.provinceSource')}
                       <ExternalLinkIcon className='mb-0.75 ml-1 inline-block h-3 w-3' />
                     </a>
+                    <span>{t('dataSource.photoCredit')}</span>
                     <span>{t('dataSource.coverage')}</span>
                     <span>{t('dataSource.lastVerified')}</span>
                   </div>

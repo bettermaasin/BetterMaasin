@@ -15,7 +15,8 @@
     "resorts": "Resorts & Leisure"
   },
   "sources": {
-    "moreInfo": "More info"
+    "moreInfo": "More info",
+    "photoCredit": "Photo:"
   },
   "plan": {
     "title": "Plan your visit"
@@ -37,11 +38,12 @@
   },
   "dataSource": {
     "title": "Data Source and Freshness",
-    "description": "Listings are gathered from the official city and provincial government tourism websites. Details such as fees or schedules may change, so please confirm with the City Tourism Office before you go.",
+    "description": "Listings are gathered from official government tourism sources. Photos are credited to their official source (Province of Southern Leyte tourism pages, Philippine Information Agency, or Wikimedia Commons under CC BY-SA) and each photo links to its source page. Details such as fees or schedules may change, so please confirm with the City Tourism Office before you go.",
     "sourceLabel": "Source:",
     "citySource": "City of Maasin – City Tourism",
     "provinceSource": "Province of Southern Leyte – Maasin City Tourism",
     "coverage": "Coverage: Maasin City tourism sites and events",
-    "lastVerified": "Last verified: September 2026"
+    "lastVerified": "Last verified: December 2026",
+    "photoCredit": "Photos: credited per image (tap the credit on each photo for the source)"
   }
 }
